@@ -43,3 +43,11 @@ delimiter ;
 insert into emp values(104,"sanju",50000,"Team Lead");
 
 select * from empbackup ;
+
+# Output:
+
+#@ename
+#virat
+
+# empid | empname | empsal | empdep
+# 104   | sanju   | 50000  | Team Lead
