@@ -1,0 +1,45 @@
+create database assignment;
+use assignment;
+
+create table emp(
+	empid int,
+    empname varchar(30),
+    empsal int,
+    empdep varchar(30));
+insert into emp values
+(101,"dhoni",45000,"Developer"),
+(102,"virat",30000,"Tester"),
+(103,"rohith",35000,"Manager");
+
+#create procedure
+delimiter $$
+create procedure getempname(IN eid int, OUT ename varchar(25))
+begin
+	select empname into ename 
+    from emp
+    where empid = eid;
+end $$
+delimiter ;  
+call getempname(102,@ename);
+select @ename;
+  
+#creating backup table
+create table empbackup(
+	empid int,
+    empname varchar(30),
+    empsal int,
+    empdep varchar(30));
+
+#creating trigger to insert values
+delimiter $$
+create trigger employee_insert
+after insert on emp
+for each row
+begin
+	insert into empbackup values(new.empid,new.empname,new.empsal,new.empdep);
+end $$
+delimiter ;
+
+insert into emp values(104,"sanju",50000,"Team Lead");
+
+select * from empbackup ;
